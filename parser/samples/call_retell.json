@@ -1,0 +1,2085 @@
+{
+  "call_id": "call_synthetic0000000000000001",
+  "agent_id": "agent_synthetic0000000000000001",
+  "agent_version": 1,
+  "call_type": "web_call",
+  "call_status": "ended",
+  "duration_ms": 173223,
+  "disconnection_reason": "user_hangup",
+  "recording_url": "https://example.invalid/recordings/synthetic-retell/recording.wav",
+  "recording_multi_channel_url": "https://example.invalid/recordings/synthetic-retell/recording_multichannel.wav",
+  "public_log_url": "https://example.invalid/recordings/synthetic-retell/public.log",
+  "transcript_object": [
+    {
+      "role": "agent",
+      "content": "Hello! My name is Anna, I'm with the New Address real-estate agency. Is now a good time to talk for a couple of minutes?",
+      "words": [
+        {
+          "word": "Hello!",
+          "start": 0.0,
+          "end": 0.339
+        },
+        {
+          "word": "My",
+          "start": 0.395,
+          "end": 0.734
+        },
+        {
+          "word": "name",
+          "start": 0.789,
+          "end": 1.129
+        },
+        {
+          "word": "is",
+          "start": 1.184,
+          "end": 1.524
+        },
+        {
+          "word": "Anna,",
+          "start": 1.579,
+          "end": 1.918
+        },
+        {
+          "word": "I'm",
+          "start": 1.974,
+          "end": 2.313
+        },
+        {
+          "word": "with",
+          "start": 2.369,
+          "end": 2.708
+        },
+        {
+          "word": "the",
+          "start": 2.763,
+          "end": 3.103
+        },
+        {
+          "word": "New",
+          "start": 3.158,
+          "end": 3.497
+        },
+        {
+          "word": "Address",
+          "start": 3.553,
+          "end": 3.892
+        },
+        {
+          "word": "real-estate",
+          "start": 3.948,
+          "end": 4.287
+        },
+        {
+          "word": "agency.",
+          "start": 4.342,
+          "end": 4.682
+        },
+        {
+          "word": "Is",
+          "start": 4.737,
+          "end": 5.076
+        },
+        {
+          "word": "now",
+          "start": 5.132,
+          "end": 5.471
+        },
+        {
+          "word": "a",
+          "start": 5.527,
+          "end": 5.866
+        },
+        {
+          "word": "good",
+          "start": 5.921,
+          "end": 6.261
+        },
+        {
+          "word": "time",
+          "start": 6.316,
+          "end": 6.655
+        },
+        {
+          "word": "to",
+          "start": 6.711,
+          "end": 7.05
+        },
+        {
+          "word": "talk",
+          "start": 7.106,
+          "end": 7.445
+        },
+        {
+          "word": "for",
+          "start": 7.5,
+          "end": 7.84
+        },
+        {
+          "word": "a",
+          "start": 7.895,
+          "end": 8.234
+        },
+        {
+          "word": "couple",
+          "start": 8.29,
+          "end": 8.629
+        },
+        {
+          "word": "of",
+          "start": 8.685,
+          "end": 9.024
+        },
+        {
+          "word": "minutes?",
+          "start": 9.079,
+          "end": 9.474
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Yes, go ahead.",
+      "words": [
+        {
+          "word": "Yes,",
+          "start": 10.194,
+          "end": 10.521
+        },
+        {
+          "word": "go",
+          "start": 10.574,
+          "end": 10.9
+        },
+        {
+          "word": "ahead.",
+          "start": 10.953,
+          "end": 11.333
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "Thank you. We match apartments in new developments across the city. Tell me, are you currently looking to buy or to rent?",
+      "words": [
+        {
+          "word": "Thank",
+          "start": 12.013,
+          "end": 12.352
+        },
+        {
+          "word": "you.",
+          "start": 12.408,
+          "end": 12.747
+        },
+        {
+          "word": "We",
+          "start": 12.802,
+          "end": 13.142
+        },
+        {
+          "word": "match",
+          "start": 13.197,
+          "end": 13.537
+        },
+        {
+          "word": "apartments",
+          "start": 13.592,
+          "end": 13.931
+        },
+        {
+          "word": "in",
+          "start": 13.987,
+          "end": 14.326
+        },
+        {
+          "word": "new",
+          "start": 14.381,
+          "end": 14.721
+        },
+        {
+          "word": "developments",
+          "start": 14.776,
+          "end": 15.116
+        },
+        {
+          "word": "across",
+          "start": 15.171,
+          "end": 15.51
+        },
+        {
+          "word": "the",
+          "start": 15.566,
+          "end": 15.905
+        },
+        {
+          "word": "city.",
+          "start": 15.96,
+          "end": 16.3
+        },
+        {
+          "word": "Tell",
+          "start": 16.355,
+          "end": 16.694
+        },
+        {
+          "word": "me,",
+          "start": 16.75,
+          "end": 17.089
+        },
+        {
+          "word": "are",
+          "start": 17.144,
+          "end": 17.484
+        },
+        {
+          "word": "you",
+          "start": 17.539,
+          "end": 17.879
+        },
+        {
+          "word": "currently",
+          "start": 17.934,
+          "end": 18.273
+        },
+        {
+          "word": "looking",
+          "start": 18.329,
+          "end": 18.668
+        },
+        {
+          "word": "to",
+          "start": 18.723,
+          "end": 19.063
+        },
+        {
+          "word": "buy",
+          "start": 19.118,
+          "end": 19.458
+        },
+        {
+          "word": "or",
+          "start": 19.513,
+          "end": 19.852
+        },
+        {
+          "word": "to",
+          "start": 19.908,
+          "end": 20.247
+        },
+        {
+          "word": "rent?",
+          "start": 20.302,
+          "end": 20.697
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "To buy, for myself.",
+      "words": [
+        {
+          "word": "To",
+          "start": 21.607,
+          "end": 21.934
+        },
+        {
+          "word": "buy,",
+          "start": 21.987,
+          "end": 22.313
+        },
+        {
+          "word": "for",
+          "start": 22.367,
+          "end": 22.693
+        },
+        {
+          "word": "myself.",
+          "start": 22.746,
+          "end": 23.126
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "Got it. And how many rooms do you need, and which area are you looking at?",
+      "words": [
+        {
+          "word": "Got",
+          "start": 23.976,
+          "end": 24.315
+        },
+        {
+          "word": "it.",
+          "start": 24.371,
+          "end": 24.71
+        },
+        {
+          "word": "And",
+          "start": 24.766,
+          "end": 25.105
+        },
+        {
+          "word": "how",
+          "start": 25.16,
+          "end": 25.5
+        },
+        {
+          "word": "many",
+          "start": 25.555,
+          "end": 25.894
+        },
+        {
+          "word": "rooms",
+          "start": 25.95,
+          "end": 26.289
+        },
+        {
+          "word": "do",
+          "start": 26.345,
+          "end": 26.684
+        },
+        {
+          "word": "you",
+          "start": 26.739,
+          "end": 27.079
+        },
+        {
+          "word": "need,",
+          "start": 27.134,
+          "end": 27.473
+        },
+        {
+          "word": "and",
+          "start": 27.529,
+          "end": 27.868
+        },
+        {
+          "word": "which",
+          "start": 27.924,
+          "end": 28.263
+        },
+        {
+          "word": "area",
+          "start": 28.318,
+          "end": 28.658
+        },
+        {
+          "word": "are",
+          "start": 28.713,
+          "end": 29.052
+        },
+        {
+          "word": "you",
+          "start": 29.108,
+          "end": 29.447
+        },
+        {
+          "word": "looking",
+          "start": 29.503,
+          "end": 29.842
+        },
+        {
+          "word": "at?",
+          "start": 29.897,
+          "end": 30.292
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "A two-bedroom, preferably closer to the center, but not necessarily right downtown.",
+      "words": [
+        {
+          "word": "A",
+          "start": 31.312,
+          "end": 31.639
+        },
+        {
+          "word": "two-bedroom,",
+          "start": 31.692,
+          "end": 32.018
+        },
+        {
+          "word": "preferably",
+          "start": 32.072,
+          "end": 32.398
+        },
+        {
+          "word": "closer",
+          "start": 32.451,
+          "end": 32.778
+        },
+        {
+          "word": "to",
+          "start": 32.831,
+          "end": 33.158
+        },
+        {
+          "word": "the",
+          "start": 33.211,
+          "end": 33.537
+        },
+        {
+          "word": "center,",
+          "start": 33.591,
+          "end": 33.917
+        },
+        {
+          "word": "but",
+          "start": 33.97,
+          "end": 34.297
+        },
+        {
+          "word": "not",
+          "start": 34.35,
+          "end": 34.677
+        },
+        {
+          "word": "necessarily",
+          "start": 34.73,
+          "end": 35.056
+        },
+        {
+          "word": "right",
+          "start": 35.11,
+          "end": 35.436
+        },
+        {
+          "word": "downtown.",
+          "start": 35.489,
+          "end": 35.869
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "Good. What budget are you working with? And what timeline are you planning to close in?",
+      "words": [
+        {
+          "word": "Good.",
+          "start": 36.649,
+          "end": 36.988
+        },
+        {
+          "word": "What",
+          "start": 37.044,
+          "end": 37.383
+        },
+        {
+          "word": "budget",
+          "start": 37.439,
+          "end": 37.778
+        },
+        {
+          "word": "are",
+          "start": 37.833,
+          "end": 38.173
+        },
+        {
+          "word": "you",
+          "start": 38.228,
+          "end": 38.567
+        },
+        {
+          "word": "working",
+          "start": 38.623,
+          "end": 38.962
+        },
+        {
+          "word": "with?",
+          "start": 39.018,
+          "end": 39.357
+        },
+        {
+          "word": "And",
+          "start": 39.412,
+          "end": 39.752
+        },
+        {
+          "word": "what",
+          "start": 39.807,
+          "end": 40.146
+        },
+        {
+          "word": "timeline",
+          "start": 41.352,
+          "end": 41.691
+        },
+        {
+          "word": "are",
+          "start": 41.747,
+          "end": 42.086
+        },
+        {
+          "word": "you",
+          "start": 42.141,
+          "end": 42.481
+        },
+        {
+          "word": "planning",
+          "start": 42.536,
+          "end": 42.875
+        },
+        {
+          "word": "to",
+          "start": 42.931,
+          "end": 43.27
+        },
+        {
+          "word": "close",
+          "start": 43.326,
+          "end": 43.665
+        },
+        {
+          "word": "in?",
+          "start": 43.72,
+          "end": 44.115
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Budget up to eight million. Timeline about three months, no rush.",
+      "words": [
+        {
+          "word": "Budget",
+          "start": 45.065,
+          "end": 45.392
+        },
+        {
+          "word": "up",
+          "start": 45.445,
+          "end": 45.771
+        },
+        {
+          "word": "to",
+          "start": 45.824,
+          "end": 46.151
+        },
+        {
+          "word": "eight",
+          "start": 46.204,
+          "end": 46.531
+        },
+        {
+          "word": "million.",
+          "start": 46.584,
+          "end": 46.91
+        },
+        {
+          "word": "Timeline",
+          "start": 46.964,
+          "end": 47.29
+        },
+        {
+          "word": "about",
+          "start": 47.343,
+          "end": 47.67
+        },
+        {
+          "word": "three",
+          "start": 47.723,
+          "end": 48.05
+        },
+        {
+          "word": "months,",
+          "start": 48.103,
+          "end": 48.429
+        },
+        {
+          "word": "no",
+          "start": 48.483,
+          "end": 48.809
+        },
+        {
+          "word": "rush.",
+          "start": 48.862,
+          "end": 49.242
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "Noted. And is this a purchase for yourself, or as an investment? It affects the selection.",
+      "words": [
+        {
+          "word": "Noted.",
+          "start": 50.122,
+          "end": 50.461
+        },
+        {
+          "word": "And",
+          "start": 50.517,
+          "end": 50.856
+        },
+        {
+          "word": "is",
+          "start": 50.912,
+          "end": 51.251
+        },
+        {
+          "word": "this",
+          "start": 51.306,
+          "end": 51.646
+        },
+        {
+          "word": "a",
+          "start": 51.701,
+          "end": 52.04
+        },
+        {
+          "word": "purchase",
+          "start": 52.096,
+          "end": 52.435
+        },
+        {
+          "word": "for",
+          "start": 52.491,
+          "end": 52.83
+        },
+        {
+          "word": "yourself,",
+          "start": 52.885,
+          "end": 53.225
+        },
+        {
+          "word": "or",
+          "start": 53.28,
+          "end": 53.619
+        },
+        {
+          "word": "as",
+          "start": 53.675,
+          "end": 54.014
+        },
+        {
+          "word": "an",
+          "start": 54.07,
+          "end": 54.409
+        },
+        {
+          "word": "investment?",
+          "start": 54.464,
+          "end": 54.804
+        },
+        {
+          "word": "It",
+          "start": 54.859,
+          "end": 55.198
+        },
+        {
+          "word": "affects",
+          "start": 55.254,
+          "end": 55.593
+        },
+        {
+          "word": "the",
+          "start": 55.649,
+          "end": 55.988
+        },
+        {
+          "word": "selection.",
+          "start": 56.043,
+          "end": 56.438
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "For myself, I'll be living there.",
+      "words": [
+        {
+          "word": "For",
+          "start": 57.748,
+          "end": 58.075
+        },
+        {
+          "word": "myself,",
+          "start": 58.128,
+          "end": 58.454
+        },
+        {
+          "word": "I'll",
+          "start": 58.507,
+          "end": 58.834
+        },
+        {
+          "word": "be",
+          "start": 58.887,
+          "end": 59.214
+        },
+        {
+          "word": "living",
+          "start": 59.267,
+          "end": 59.593
+        },
+        {
+          "word": "there.",
+          "start": 59.646,
+          "end": 60.026
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "Great. We currently have several two-bedroom options about twenty minutes from the center, delivery this year, some already with finished interiors.",
+      "words": [
+        {
+          "word": "Great.",
+          "start": 60.926,
+          "end": 61.265
+        },
+        {
+          "word": "We",
+          "start": 61.321,
+          "end": 61.66
+        },
+        {
+          "word": "currently",
+          "start": 61.716,
+          "end": 62.055
+        },
+        {
+          "word": "have",
+          "start": 62.11,
+          "end": 62.45
+        },
+        {
+          "word": "several",
+          "start": 62.505,
+          "end": 62.845
+        },
+        {
+          "word": "two-bedroom",
+          "start": 62.9,
+          "end": 63.239
+        },
+        {
+          "word": "options",
+          "start": 63.295,
+          "end": 63.634
+        },
+        {
+          "word": "about",
+          "start": 63.689,
+          "end": 64.029
+        },
+        {
+          "word": "twenty",
+          "start": 64.084,
+          "end": 64.424
+        },
+        {
+          "word": "minutes",
+          "start": 64.479,
+          "end": 64.818
+        },
+        {
+          "word": "from",
+          "start": 64.874,
+          "end": 65.213
+        },
+        {
+          "word": "the",
+          "start": 65.268,
+          "end": 65.608
+        },
+        {
+          "word": "center,",
+          "start": 66.643,
+          "end": 66.983
+        },
+        {
+          "word": "delivery",
+          "start": 67.038,
+          "end": 67.377
+        },
+        {
+          "word": "this",
+          "start": 67.433,
+          "end": 67.772
+        },
+        {
+          "word": "year,",
+          "start": 67.827,
+          "end": 68.167
+        },
+        {
+          "word": "some",
+          "start": 68.222,
+          "end": 68.562
+        },
+        {
+          "word": "already",
+          "start": 68.617,
+          "end": 68.956
+        },
+        {
+          "word": "with",
+          "start": 69.012,
+          "end": 69.351
+        },
+        {
+          "word": "finished",
+          "start": 69.406,
+          "end": 69.746
+        },
+        {
+          "word": "interiors.",
+          "start": 69.801,
+          "end": 70.196
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "And how many options do you even have?",
+      "words": [
+        {
+          "word": "And",
+          "start": 69.646,
+          "end": 69.973
+        },
+        {
+          "word": "how",
+          "start": 70.026,
+          "end": 70.352
+        },
+        {
+          "word": "many",
+          "start": 70.406,
+          "end": 70.732
+        },
+        {
+          "word": "options",
+          "start": 70.785,
+          "end": 71.112
+        },
+        {
+          "word": "do",
+          "start": 71.165,
+          "end": 71.492
+        },
+        {
+          "word": "you",
+          "start": 71.545,
+          "end": 71.871
+        },
+        {
+          "word": "even",
+          "start": 71.925,
+          "end": 72.251
+        },
+        {
+          "word": "have?",
+          "start": 72.304,
+          "end": 72.684
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "In your budget, seven properties. Three are ready to move in, four are delivered in the fall.",
+      "words": [
+        {
+          "word": "In",
+          "start": 73.424,
+          "end": 73.763
+        },
+        {
+          "word": "your",
+          "start": 73.819,
+          "end": 74.158
+        },
+        {
+          "word": "budget,",
+          "start": 74.213,
+          "end": 74.553
+        },
+        {
+          "word": "seven",
+          "start": 74.608,
+          "end": 74.948
+        },
+        {
+          "word": "properties.",
+          "start": 75.003,
+          "end": 75.342
+        },
+        {
+          "word": "Three",
+          "start": 75.398,
+          "end": 75.737
+        },
+        {
+          "word": "are",
+          "start": 75.792,
+          "end": 76.132
+        },
+        {
+          "word": "ready",
+          "start": 76.187,
+          "end": 76.526
+        },
+        {
+          "word": "to",
+          "start": 76.582,
+          "end": 76.921
+        },
+        {
+          "word": "move",
+          "start": 76.976,
+          "end": 77.316
+        },
+        {
+          "word": "in,",
+          "start": 77.371,
+          "end": 77.711
+        },
+        {
+          "word": "four",
+          "start": 77.766,
+          "end": 78.105
+        },
+        {
+          "word": "are",
+          "start": 78.16,
+          "end": 78.5
+        },
+        {
+          "word": "delivered",
+          "start": 78.555,
+          "end": 78.895
+        },
+        {
+          "word": "in",
+          "start": 78.95,
+          "end": 79.289
+        },
+        {
+          "word": "the",
+          "start": 79.345,
+          "end": 79.684
+        },
+        {
+          "word": "fall.",
+          "start": 79.739,
+          "end": 80.134
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Yeah.",
+      "words": [
+        {
+          "word": "Yeah.",
+          "start": 79.814,
+          "end": 80.194
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "There are options with turnkey finishing and without. The layouts differ too, open-plan kitchen-living rooms and classic ones.",
+      "words": [
+        {
+          "word": "There",
+          "start": 81.014,
+          "end": 81.353
+        },
+        {
+          "word": "are",
+          "start": 81.409,
+          "end": 81.748
+        },
+        {
+          "word": "options",
+          "start": 81.803,
+          "end": 82.143
+        },
+        {
+          "word": "with",
+          "start": 82.198,
+          "end": 82.538
+        },
+        {
+          "word": "turnkey",
+          "start": 82.593,
+          "end": 82.932
+        },
+        {
+          "word": "finishing",
+          "start": 82.988,
+          "end": 83.327
+        },
+        {
+          "word": "and",
+          "start": 83.382,
+          "end": 83.722
+        },
+        {
+          "word": "without.",
+          "start": 83.777,
+          "end": 84.117
+        },
+        {
+          "word": "The",
+          "start": 84.172,
+          "end": 84.511
+        },
+        {
+          "word": "layouts",
+          "start": 84.567,
+          "end": 84.906
+        },
+        {
+          "word": "differ",
+          "start": 85.821,
+          "end": 86.161
+        },
+        {
+          "word": "too,",
+          "start": 86.216,
+          "end": 86.555
+        },
+        {
+          "word": "open-plan",
+          "start": 86.611,
+          "end": 86.95
+        },
+        {
+          "word": "kitchen-living",
+          "start": 87.005,
+          "end": 87.345
+        },
+        {
+          "word": "rooms",
+          "start": 87.4,
+          "end": 87.74
+        },
+        {
+          "word": "and",
+          "start": 87.795,
+          "end": 88.134
+        },
+        {
+          "word": "classic",
+          "start": 88.19,
+          "end": 88.529
+        },
+        {
+          "word": "ones.",
+          "start": 88.584,
+          "end": 88.979
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Look, eight million for a two-bedroom, that's a bit pricey, to be honest.",
+      "words": [
+        {
+          "word": "Look,",
+          "start": 90.099,
+          "end": 90.426
+        },
+        {
+          "word": "eight",
+          "start": 90.479,
+          "end": 90.805
+        },
+        {
+          "word": "million",
+          "start": 90.859,
+          "end": 91.185
+        },
+        {
+          "word": "for",
+          "start": 91.238,
+          "end": 91.565
+        },
+        {
+          "word": "a",
+          "start": 91.618,
+          "end": 91.945
+        },
+        {
+          "word": "two-bedroom,",
+          "start": 91.998,
+          "end": 92.324
+        },
+        {
+          "word": "that's",
+          "start": 92.378,
+          "end": 92.704
+        },
+        {
+          "word": "a",
+          "start": 92.757,
+          "end": 93.084
+        },
+        {
+          "word": "bit",
+          "start": 93.137,
+          "end": 93.464
+        },
+        {
+          "word": "pricey,",
+          "start": 93.517,
+          "end": 93.844
+        },
+        {
+          "word": "to",
+          "start": 93.897,
+          "end": 94.223
+        },
+        {
+          "word": "be",
+          "start": 94.276,
+          "end": 94.603
+        },
+        {
+          "word": "honest.",
+          "start": 94.656,
+          "end": 95.036
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "I understand. That said, prices per square meter in this area have risen noticeably over the past year, so it's more of an investment. And there are options from seven point two.",
+      "words": [
+        {
+          "word": "I",
+          "start": 95.966,
+          "end": 96.305
+        },
+        {
+          "word": "understand.",
+          "start": 96.361,
+          "end": 96.7
+        },
+        {
+          "word": "That",
+          "start": 96.755,
+          "end": 97.095
+        },
+        {
+          "word": "said,",
+          "start": 97.15,
+          "end": 97.49
+        },
+        {
+          "word": "prices",
+          "start": 97.545,
+          "end": 97.884
+        },
+        {
+          "word": "per",
+          "start": 97.94,
+          "end": 98.279
+        },
+        {
+          "word": "square",
+          "start": 98.334,
+          "end": 98.674
+        },
+        {
+          "word": "meter",
+          "start": 98.729,
+          "end": 99.068
+        },
+        {
+          "word": "in",
+          "start": 99.124,
+          "end": 99.463
+        },
+        {
+          "word": "this",
+          "start": 99.518,
+          "end": 99.858
+        },
+        {
+          "word": "area",
+          "start": 99.913,
+          "end": 100.253
+        },
+        {
+          "word": "have",
+          "start": 100.308,
+          "end": 100.647
+        },
+        {
+          "word": "risen",
+          "start": 100.703,
+          "end": 101.042
+        },
+        {
+          "word": "noticeably",
+          "start": 101.097,
+          "end": 101.437
+        },
+        {
+          "word": "over",
+          "start": 101.492,
+          "end": 101.832
+        },
+        {
+          "word": "the",
+          "start": 101.887,
+          "end": 102.226
+        },
+        {
+          "word": "past",
+          "start": 102.281,
+          "end": 102.621
+        },
+        {
+          "word": "year,",
+          "start": 102.676,
+          "end": 103.016
+        },
+        {
+          "word": "so",
+          "start": 103.071,
+          "end": 103.41
+        },
+        {
+          "word": "it's",
+          "start": 103.466,
+          "end": 103.805
+        },
+        {
+          "word": "more",
+          "start": 103.86,
+          "end": 104.2
+        },
+        {
+          "word": "of",
+          "start": 104.255,
+          "end": 104.595
+        },
+        {
+          "word": "an",
+          "start": 104.65,
+          "end": 104.989
+        },
+        {
+          "word": "investment.",
+          "start": 105.045,
+          "end": 105.384
+        },
+        {
+          "word": "And",
+          "start": 105.439,
+          "end": 105.779
+        },
+        {
+          "word": "there",
+          "start": 105.834,
+          "end": 106.173
+        },
+        {
+          "word": "are",
+          "start": 106.229,
+          "end": 106.568
+        },
+        {
+          "word": "options",
+          "start": 106.623,
+          "end": 106.963
+        },
+        {
+          "word": "from",
+          "start": 107.018,
+          "end": 107.358
+        },
+        {
+          "word": "seven",
+          "start": 107.413,
+          "end": 107.752
+        },
+        {
+          "word": "point",
+          "start": 107.808,
+          "end": 108.147
+        },
+        {
+          "word": "two.",
+          "start": 108.202,
+          "end": 108.597
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Well, let's say. And what about the mortgage?",
+      "words": [
+        {
+          "word": "Well,",
+          "start": 108.217,
+          "end": 108.544
+        },
+        {
+          "word": "let's",
+          "start": 108.597,
+          "end": 108.923
+        },
+        {
+          "word": "say.",
+          "start": 108.977,
+          "end": 109.303
+        },
+        {
+          "word": "And",
+          "start": 109.356,
+          "end": 109.683
+        },
+        {
+          "word": "what",
+          "start": 109.736,
+          "end": 110.063
+        },
+        {
+          "word": "about",
+          "start": 110.116,
+          "end": 110.442
+        },
+        {
+          "word": "the",
+          "start": 110.496,
+          "end": 110.822
+        },
+        {
+          "word": "mortgage?",
+          "start": 110.875,
+          "end": 111.255
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "The developer has a subsidized rate, but I'll check the exact terms and send them over, I don't want to mislead you.",
+      "words": [
+        {
+          "word": "The",
+          "start": 112.495,
+          "end": 112.835
+        },
+        {
+          "word": "developer",
+          "start": 112.89,
+          "end": 113.229
+        },
+        {
+          "word": "has",
+          "start": 113.285,
+          "end": 113.624
+        },
+        {
+          "word": "a",
+          "start": 113.679,
+          "end": 114.019
+        },
+        {
+          "word": "subsidized",
+          "start": 114.074,
+          "end": 114.414
+        },
+        {
+          "word": "rate,",
+          "start": 114.469,
+          "end": 114.808
+        },
+        {
+          "word": "but",
+          "start": 114.864,
+          "end": 115.203
+        },
+        {
+          "word": "I'll",
+          "start": 115.258,
+          "end": 115.598
+        },
+        {
+          "word": "check",
+          "start": 115.653,
+          "end": 115.993
+        },
+        {
+          "word": "the",
+          "start": 116.048,
+          "end": 116.387
+        },
+        {
+          "word": "exact",
+          "start": 116.443,
+          "end": 116.782
+        },
+        {
+          "word": "terms",
+          "start": 116.837,
+          "end": 117.177
+        },
+        {
+          "word": "and",
+          "start": 117.232,
+          "end": 117.572
+        },
+        {
+          "word": "send",
+          "start": 117.627,
+          "end": 117.967
+        },
+        {
+          "word": "them",
+          "start": 118.022,
+          "end": 118.361
+        },
+        {
+          "word": "over,",
+          "start": 118.417,
+          "end": 118.756
+        },
+        {
+          "word": "I",
+          "start": 118.811,
+          "end": 119.151
+        },
+        {
+          "word": "don't",
+          "start": 119.206,
+          "end": 119.546
+        },
+        {
+          "word": "want",
+          "start": 119.601,
+          "end": 119.94
+        },
+        {
+          "word": "to",
+          "start": 119.996,
+          "end": 120.335
+        },
+        {
+          "word": "mislead",
+          "start": 120.39,
+          "end": 120.73
+        },
+        {
+          "word": "you.",
+          "start": 120.785,
+          "end": 121.18
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Okay, that's the right approach.",
+      "words": [
+        {
+          "word": "Okay,",
+          "start": 121.97,
+          "end": 122.296
+        },
+        {
+          "word": "that's",
+          "start": 122.35,
+          "end": 122.676
+        },
+        {
+          "word": "the",
+          "start": 122.729,
+          "end": 123.056
+        },
+        {
+          "word": "right",
+          "start": 123.109,
+          "end": 123.435
+        },
+        {
+          "word": "approach.",
+          "start": 123.488,
+          "end": 123.868
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "Let's do this: I'll pick three or four options within your budget and show them in person.",
+      "words": [
+        {
+          "word": "Let's",
+          "start": 126.518,
+          "end": 126.857
+        },
+        {
+          "word": "do",
+          "start": 126.913,
+          "end": 127.252
+        },
+        {
+          "word": "this:",
+          "start": 127.308,
+          "end": 127.647
+        },
+        {
+          "word": "I'll",
+          "start": 127.702,
+          "end": 128.042
+        },
+        {
+          "word": "pick",
+          "start": 128.097,
+          "end": 128.437
+        },
+        {
+          "word": "three",
+          "start": 128.492,
+          "end": 128.831
+        },
+        {
+          "word": "or",
+          "start": 128.887,
+          "end": 129.226
+        },
+        {
+          "word": "four",
+          "start": 129.281,
+          "end": 129.621
+        },
+        {
+          "word": "options",
+          "start": 129.676,
+          "end": 130.016
+        },
+        {
+          "word": "within",
+          "start": 130.071,
+          "end": 130.41
+        },
+        {
+          "word": "your",
+          "start": 130.466,
+          "end": 130.805
+        },
+        {
+          "word": "budget",
+          "start": 130.86,
+          "end": 131.2
+        },
+        {
+          "word": "and",
+          "start": 131.255,
+          "end": 131.595
+        },
+        {
+          "word": "show",
+          "start": 131.65,
+          "end": 131.989
+        },
+        {
+          "word": "them",
+          "start": 132.045,
+          "end": 132.384
+        },
+        {
+          "word": "in",
+          "start": 132.439,
+          "end": 132.779
+        },
+        {
+          "word": "person.",
+          "start": 132.834,
+          "end": 133.229
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "That works, yes.",
+      "words": [
+        {
+          "word": "That",
+          "start": 134.059,
+          "end": 134.386
+        },
+        {
+          "word": "works,",
+          "start": 134.439,
+          "end": 134.765
+        },
+        {
+          "word": "yes.",
+          "start": 134.818,
+          "end": 135.198
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "When is more convenient for you, weekday evenings or during the weekend?",
+      "words": [
+        {
+          "word": "When",
+          "start": 135.968,
+          "end": 136.307
+        },
+        {
+          "word": "is",
+          "start": 136.363,
+          "end": 136.702
+        },
+        {
+          "word": "more",
+          "start": 136.757,
+          "end": 137.097
+        },
+        {
+          "word": "convenient",
+          "start": 137.152,
+          "end": 137.492
+        },
+        {
+          "word": "for",
+          "start": 137.547,
+          "end": 137.886
+        },
+        {
+          "word": "you,",
+          "start": 137.942,
+          "end": 138.281
+        },
+        {
+          "word": "weekday",
+          "start": 138.336,
+          "end": 138.676
+        },
+        {
+          "word": "evenings",
+          "start": 138.731,
+          "end": 139.071
+        },
+        {
+          "word": "or",
+          "start": 139.126,
+          "end": 139.465
+        },
+        {
+          "word": "during",
+          "start": 139.521,
+          "end": 139.86
+        },
+        {
+          "word": "the",
+          "start": 139.915,
+          "end": 140.255
+        },
+        {
+          "word": "weekend?",
+          "start": 140.31,
+          "end": 140.705
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Let's say Saturday, sometime after two. Before two I'm busy, I have a meeting.",
+      "words": [
+        {
+          "word": "Let's",
+          "start": 141.605,
+          "end": 141.932
+        },
+        {
+          "word": "say",
+          "start": 141.985,
+          "end": 142.311
+        },
+        {
+          "word": "Saturday,",
+          "start": 142.364,
+          "end": 142.691
+        },
+        {
+          "word": "sometime",
+          "start": 142.744,
+          "end": 143.071
+        },
+        {
+          "word": "after",
+          "start": 143.124,
+          "end": 143.45
+        },
+        {
+          "word": "two.",
+          "start": 143.504,
+          "end": 143.83
+        },
+        {
+          "word": "Before",
+          "start": 143.883,
+          "end": 144.21
+        },
+        {
+          "word": "two",
+          "start": 144.263,
+          "end": 144.59
+        },
+        {
+          "word": "I'm",
+          "start": 144.643,
+          "end": 144.969
+        },
+        {
+          "word": "busy,",
+          "start": 145.022,
+          "end": 145.349
+        },
+        {
+          "word": "I",
+          "start": 145.402,
+          "end": 145.729
+        },
+        {
+          "word": "have",
+          "start": 145.782,
+          "end": 146.108
+        },
+        {
+          "word": "a",
+          "start": 146.162,
+          "end": 146.488
+        },
+        {
+          "word": "meeting.",
+          "start": 146.541,
+          "end": 146.921
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "Great, Saturday after two.",
+      "words": [
+        {
+          "word": "Great,",
+          "start": 145.971,
+          "end": 146.31
+        },
+        {
+          "word": "Saturday",
+          "start": 146.366,
+          "end": 146.705
+        },
+        {
+          "word": "after",
+          "start": 146.76,
+          "end": 147.1
+        },
+        {
+          "word": "two.",
+          "start": 147.155,
+          "end": 147.55
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Yes, just not too late.",
+      "words": [
+        {
+          "word": "Yes,",
+          "start": 148.23,
+          "end": 148.557
+        },
+        {
+          "word": "just",
+          "start": 148.61,
+          "end": 148.936
+        },
+        {
+          "word": "not",
+          "start": 148.99,
+          "end": 149.316
+        },
+        {
+          "word": "too",
+          "start": 149.369,
+          "end": 149.696
+        },
+        {
+          "word": "late.",
+          "start": 149.749,
+          "end": 150.129
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "Of course. I'm booking you for Saturday at three p.m. I'll send the addresses in the messenger the day before.",
+      "words": [
+        {
+          "word": "Of",
+          "start": 150.939,
+          "end": 151.278
+        },
+        {
+          "word": "course.",
+          "start": 151.334,
+          "end": 151.673
+        },
+        {
+          "word": "I'm",
+          "start": 151.728,
+          "end": 152.068
+        },
+        {
+          "word": "booking",
+          "start": 152.123,
+          "end": 152.463
+        },
+        {
+          "word": "you",
+          "start": 152.518,
+          "end": 152.857
+        },
+        {
+          "word": "for",
+          "start": 152.913,
+          "end": 153.252
+        },
+        {
+          "word": "Saturday",
+          "start": 153.307,
+          "end": 153.647
+        },
+        {
+          "word": "at",
+          "start": 153.702,
+          "end": 154.042
+        },
+        {
+          "word": "three",
+          "start": 154.097,
+          "end": 154.436
+        },
+        {
+          "word": "p.m.",
+          "start": 154.492,
+          "end": 154.831
+        },
+        {
+          "word": "I'll",
+          "start": 154.886,
+          "end": 155.226
+        },
+        {
+          "word": "send",
+          "start": 155.281,
+          "end": 155.621
+        },
+        {
+          "word": "the",
+          "start": 155.676,
+          "end": 156.015
+        },
+        {
+          "word": "addresses",
+          "start": 156.071,
+          "end": 156.41
+        },
+        {
+          "word": "in",
+          "start": 156.465,
+          "end": 156.805
+        },
+        {
+          "word": "the",
+          "start": 156.86,
+          "end": 157.2
+        },
+        {
+          "word": "messenger",
+          "start": 157.255,
+          "end": 157.594
+        },
+        {
+          "word": "the",
+          "start": 157.65,
+          "end": 157.989
+        },
+        {
+          "word": "day",
+          "start": 158.044,
+          "end": 158.384
+        },
+        {
+          "word": "before.",
+          "start": 158.439,
+          "end": 158.834
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Deal.",
+      "words": [
+        {
+          "word": "Deal.",
+          "start": 161.184,
+          "end": 161.564
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "See you Saturday then. If your plans change, drop me a message and we'll reschedule. Have a good day!",
+      "words": [
+        {
+          "word": "See",
+          "start": 162.424,
+          "end": 162.763
+        },
+        {
+          "word": "you",
+          "start": 162.819,
+          "end": 163.158
+        },
+        {
+          "word": "Saturday",
+          "start": 163.213,
+          "end": 163.553
+        },
+        {
+          "word": "then.",
+          "start": 163.608,
+          "end": 163.948
+        },
+        {
+          "word": "If",
+          "start": 164.003,
+          "end": 164.342
+        },
+        {
+          "word": "your",
+          "start": 164.398,
+          "end": 164.737
+        },
+        {
+          "word": "plans",
+          "start": 164.792,
+          "end": 165.132
+        },
+        {
+          "word": "change,",
+          "start": 165.187,
+          "end": 165.527
+        },
+        {
+          "word": "drop",
+          "start": 165.582,
+          "end": 165.921
+        },
+        {
+          "word": "me",
+          "start": 166.897,
+          "end": 167.236
+        },
+        {
+          "word": "a",
+          "start": 167.291,
+          "end": 167.631
+        },
+        {
+          "word": "message",
+          "start": 167.686,
+          "end": 168.026
+        },
+        {
+          "word": "and",
+          "start": 168.081,
+          "end": 168.42
+        },
+        {
+          "word": "we'll",
+          "start": 168.476,
+          "end": 168.815
+        },
+        {
+          "word": "reschedule.",
+          "start": 168.87,
+          "end": 169.21
+        },
+        {
+          "word": "Have",
+          "start": 169.265,
+          "end": 169.605
+        },
+        {
+          "word": "a",
+          "start": 169.66,
+          "end": 169.999
+        },
+        {
+          "word": "good",
+          "start": 170.055,
+          "end": 170.394
+        },
+        {
+          "word": "day!",
+          "start": 170.449,
+          "end": 170.844
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "You too, goodbye.",
+      "words": [
+        {
+          "word": "You",
+          "start": 171.584,
+          "end": 171.911
+        },
+        {
+          "word": "too,",
+          "start": 171.964,
+          "end": 172.29
+        },
+        {
+          "word": "goodbye.",
+          "start": 172.343,
+          "end": 172.723
+        }
+      ]
+    }
+  ],
+  "call_analysis": {
+    "call_successful": true,
+    "in_voicemail": false,
+    "user_sentiment": "Positive",
+    "call_summary": "Synthetic fixture: the agent qualified the lead and booked a Saturday viewing."
+  },
+  "latency": {
+    "e2e": {
+      "p50": 895.0,
+      "p90": 1238.0,
+      "min": 410.0,
+      "max": 2180.0
+    },
+    "asr": {
+      "p50": 210,
+      "p90": 340
+    },
+    "llm": {
+      "p50": 690,
+      "p90": 1120
+    },
+    "tts": {
+      "p50": 200,
+      "p90": 310
+    }
+  }
+}

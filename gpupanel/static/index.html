@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU panel</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #14161a; color: #d7dce2;
+         font: 14px/1.45 system-ui, "Segoe UI", sans-serif; min-width: 0; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0 0 10px; color: #9fb3c8; text-transform: uppercase;
+       letter-spacing: .06em; }
+  .sub { color: #7c8794; margin-bottom: 20px; }
+  section { background: #1b1e24; border: 1px solid #2a2f38; border-radius: 10px;
+            padding: 16px; margin-bottom: 16px; }
+  .card { background: #14161a; border: 1px solid #2a2f38; border-radius: 8px;
+          padding: 12px; margin-bottom: 10px; }
+  .card.active { border-color: #3f8cff; }
+  .grid { display: grid; gap: 8px;
+          grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }
+  label { display: block; font-size: 11px; color: #7c8794; margin-bottom: 2px; }
+  input[type=text], input[type=password], select, textarea {
+    width: 100%; background: #0f1114; color: #d7dce2; border: 1px solid #2a2f38;
+    border-radius: 6px; padding: 6px 8px; font: inherit; }
+  textarea { font-family: Consolas, monospace; }
+  button { background: #2a2f38; color: #d7dce2; border: 1px solid #3a4150;
+           border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+  button:hover { background: #343b47; }
+  button.primary { background: #2456a6; border-color: #3f8cff; }
+  button.danger { background: #6b2626; border-color: #a63f3f; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .row > select, .row > input[type=text] { flex: 1 1 220px; min-width: 140px; }
+  .row > button { flex: 0 0 auto; }
+  pre { background: #0f1114; border: 1px solid #2a2f38; border-radius: 6px;
+        padding: 10px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+        font: 12px/1.5 Consolas, monospace; margin: 10px 0 0; min-height: 20px; }
+  .ok { color: #6fce8f; } .err { color: #e07a7a; } .muted { color: #7c8794; }
+  #models { overflow-x: auto; }          /* registry stays usable on narrow windows */
+  #models table { min-width: 640px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 5px 8px 5px 0; vertical-align: top; }
+  th { font-size: 11px; color: #7c8794; font-weight: 500; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 11px;
+          background: #2a2f38; }
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    section { padding: 12px; }
+    .row { gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<h1>GPU panel</h1>
+<div class="sub">Local admin for rented GPU boxes — servers, HF model downloads, vLLM</div>
+
+<section id="sec-servers"><h2>Servers</h2><div id="servers"></div>
+  <div class="row">
+    <button onclick="addServer()">+ Add Server</button>
+    <button class="primary" onclick="saveServers()">Save Servers</button>
+    <span id="servers-msg" class="muted"></span>
+  </div>
+</section>
+
+<section id="sec-models"><h2>Model registry</h2><div id="models"></div>
+  <div class="row">
+    <button onclick="addModel()">+ Add Model</button>
+    <button class="primary" onclick="saveModels()">Save Models</button>
+    <span id="models-msg" class="muted"></span>
+  </div>
+</section>
+
+<section id="sec-box"><h2>Box — disk &amp; downloads</h2>
+  <div class="row">
+    <button onclick="refreshDisk()">Refresh Disk</button>
+    <span id="disk-free" class="pill"></span>
+  </div>
+  <div id="disk-models"></div>
+  <div class="row">
+    <select id="dl-select" style="max-width:340px"></select>
+    <input type="text" id="dl-repo" placeholder="…or paste any HF repo id (Org/Name)"
+           style="max-width:340px">
+    <button class="primary" onclick="startDownload()">Download</button>
+  </div>
+  <pre id="box-out" class="muted">Disk not checked yet</pre>
+</section>
+
+<section id="sec-vllm"><h2>vLLM</h2>
+  <div class="row">
+    <select id="vllm-model" style="max-width:340px"></select>
+    <button class="primary" onclick="swapTo()"
+            title="kill vLLM → delete other weights → download → start → wait healthy">
+      ⇄ Swap Box to Model</button>
+    <button onclick="vllmStart()">Start</button>
+    <button onclick="vllmStatus()">Status</button>
+    <button onclick="vllmHealth()">Health (/v1/models)</button>
+    <button onclick="vllmLog()">Log Tail</button>
+    <button class="danger" onclick="vllmKill()">Kill</button>
+  </div>
+  <pre id="vllm-out" class="muted">—</pre>
+</section>
+
+<section id="sec-env"><h2>Env block for run_judge.py / jury.py</h2>
+  <div class="row">
+    <select id="env-model" style="max-width:340px"></select>
+    <select id="env-shell" style="max-width:160px">
+      <option value="powershell">PowerShell</option>
+      <option value="cmd">cmd</option>
+      <option value="bash">bash</option>
+    </select>
+    <button onclick="envShow()">Generate</button>
+    <button class="primary" onclick="envCopy()">Copy</button>
+  </div>
+  <textarea id="env-out" rows="4" readonly></textarea>
+</section>
+
+<script>
+let cfg = null;
+let dlTimer = null;
+
+async function api(path, body) {
+  const opts = body !== undefined
+    ? {method: "POST", headers: {"Content-Type": "application/json"},
+       body: JSON.stringify(body)}
+    : {};
+  const r = await fetch(path, opts);
+  return r.json();
+}
+
+function el(tag, attrs = {}, children = []) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k === "value") n.value = v;
+    else if (k === "checked") n.checked = v;
+    else n.setAttribute(k, v);
+  }
+  for (const c of children) n.appendChild(c);
+  return n;
+}
+
+function field(label, obj, key) {
+  const inp = el("input", {type: "text", value: obj[key] ?? "",
+    oninput: e => { obj[key] = e.target.value; }});
+  return el("div", {}, [el("label", {text: label}), inp]);
+}
+
+function show(id, data, formatter) {
+  const node = document.getElementById(id);
+  node.className = data.ok ? "ok" : "err";
+  node.textContent = formatter && data.ok ? formatter(data)
+    : JSON.stringify(data, null, 2);
+}
+
+/* ---------- servers ---------- */
+const SFIELDS = [["Name", "name"], ["SSH host", "ssh_host"], ["SSH port", "ssh_port"],
+  ["SSH user", "ssh_user"], ["SSH key path", "ssh_key"],
+  ["API base URL (with /v1)", "api_base"], ["API token (OPEN_BUTTON_TOKEN)", "api_token"],
+  ["vLLM internal port", "vllm_port"], ["Remote HF home", "hf_home"], ["Notes", "notes"]];
+
+function renderServers() {
+  const root = document.getElementById("servers");
+  root.replaceChildren();
+  cfg.servers.forEach((s, i) => {
+    const status = el("pre", {class: "muted", text: "—"});
+    const card = el("div", {class: "card" + (cfg.active_server === s.name ? " active" : "")}, [
+      el("div", {class: "grid"}, SFIELDS.map(([lab, key]) => field(lab, s, key))),
+      el("div", {class: "row"}, [
+        el("button", {class: "primary", text: cfg.active_server === s.name ? "Active ✓" : "Use",
+          onclick: () => { cfg.active_server = s.name; saveServers(); }}),
+        el("button", {text: "Test Connection", onclick: async () => {
+          status.textContent = "Testing…"; status.className = "muted";
+          const r = await api("/api/test", {server: s.name});
+          status.className = r.ok ? "ok" : "err";
+          status.textContent = r.ok
+            ? `GPU: ${r.gpus.join(" | ") || "none visible"}\ndisk free: ${r.disk_free_gb} GB`
+            : r.error;
+        }}),
+        el("button", {text: "Duplicate", onclick: () => {
+          cfg.servers.splice(i + 1, 0, {...s, name: s.name + "-copy"}); renderServers();
+        }}),
+        el("button", {class: "danger", text: "Remove", onclick: () => {
+          if (confirm(`Remove profile '${s.name}'?`)) { cfg.servers.splice(i, 1); renderServers(); }
+        }}),
+      ]),
+      status,
+    ]);
+    root.appendChild(card);
+  });
+  if (!cfg.servers.length)
+    root.appendChild(el("div", {class: "muted",
+      text: "No servers yet — add your rented box (new rental = duplicate + change ip/port/token)."}));
+}
+
+function addServer() {
+  cfg.servers.push({name: "box-" + (cfg.servers.length + 1), ssh_host: "", ssh_port: "",
+    ssh_user: "root", ssh_key: "", api_base: "", api_token: "", vllm_port: 8000,
+    hf_home: "~/.cache/huggingface", notes: ""});
+  renderServers();
+}
+
+async function saveServers() {
+  const r = await api("/api/config", {servers: cfg.servers, active_server: cfg.active_server});
+  document.getElementById("servers-msg").textContent = r.ok ? "Saved ✓" : r.error;
+  cfg = r.config; renderAll();
+}
+
+/* ---------- models ---------- */
+function renderModels() {
+  const root = document.getElementById("models");
+  root.replaceChildren();
+  const head = el("tr", {}, ["", "Name", "HF repo", "vLLM flags", "Notes", ""]
+    .map(t => el("th", {text: t})));
+  const rows = cfg.models.map((m, i) => el("tr", {}, [
+    el("td", {}, [el("input", {type: "checkbox", checked: !!m.enabled, title: "enabled",
+      onchange: e => { m.enabled = e.target.checked; }})]),
+    el("td", {style: "width:12%"}, [el("input", {type: "text", value: m.name ?? "",
+      oninput: e => { m.name = e.target.value; }})]),
+    el("td", {style: "width:24%"}, [el("input", {type: "text", value: m.repo ?? "",
+      oninput: e => { m.repo = e.target.value; }})]),
+    el("td", {style: "width:24%"}, [el("input", {type: "text", value: m.flags ?? "",
+      oninput: e => { m.flags = e.target.value; }})]),
+    el("td", {style: "width:32%"}, [el("input", {type: "text", value: m.notes ?? "",
+      oninput: e => { m.notes = e.target.value; }})]),
+    el("td", {}, [el("button", {class: "danger", text: "×", onclick: () => {
+      if (confirm(`Remove model '${m.name}'?`)) { cfg.models.splice(i, 1); renderModels(); }
+    }})]),
+  ]));
+  root.appendChild(el("table", {}, [head, ...rows]));
+}
+
+function addModel() {
+  cfg.models.push({name: "", repo: "", flags: "", enabled: true, notes: ""});
+  renderModels();
+}
+
+async function saveModels() {
+  const r = await api("/api/config", {models: cfg.models});
+  document.getElementById("models-msg").textContent = r.ok ? "Saved ✓" : r.error;
+  cfg = r.config; renderAll();
+}
+
+function modelOptions(sel) {
+  const s = document.getElementById(sel);
+  s.replaceChildren(...cfg.models.filter(m => m.enabled)
+    .map(m => el("option", {value: m.name, text: `${m.name}  (${m.repo || "no repo set!"})`})));
+}
+
+/* ---------- box: disk + downloads ---------- */
+async function refreshDisk() {
+  const r = await api("/api/disk");
+  show("box-out", r, d => d.models.length
+    ? d.models.map(m => `${m.repo}  —  ${m.gb} GB`).join("\n")
+    : "No models on disk");
+  document.getElementById("disk-free").textContent =
+    r.ok ? `Free: ${r.free_gb} GB` : "Free: ?";
+  const dm = document.getElementById("disk-models");
+  dm.replaceChildren();
+  if (r.ok) r.models.forEach(m => dm.appendChild(el("div", {class: "row"}, [
+    el("span", {text: `${m.repo} — ${m.gb} GB`}),
+    el("button", {class: "danger", text: "Delete Weights", onclick: async () => {
+      if (!confirm(`rm -rf weights of ${m.repo} on the box?`)) return;
+      show("box-out", await api("/api/delete", {repo: m.repo}));
+      refreshDisk();
+    }}),
+  ])));
+}
+
+async function startDownload() {
+  const pasted = document.getElementById("dl-repo").value.trim();
+  const name = document.getElementById("dl-select").value;
+  const m = cfg.models.find(x => x.name === name);
+  const repo = pasted || (m ? m.repo : "");
+  const r = await api("/api/download", {repo});
+  show("box-out", r, () => `Download started: ${repo}\nPolling progress…`);
+  if (!r.ok) return;
+  clearInterval(dlTimer);
+  dlTimer = setInterval(async () => {
+    const st = await api("/api/download_status?repo=" + encodeURIComponent(repo));
+    show("box-out", st, d =>
+      `${repo}: ${d.running ? "Downloading…" : d.done ? "DONE" : "Not running"}  ` +
+      `${d.gb} GB on disk\n` + d.log.join("\n"));
+    if (!st.ok || !st.running) clearInterval(dlTimer);  // stop on error too
+    if (st.ok && !st.running) refreshDisk();
+  }, 5000);
+}
+
+/* ---------- swap: the whole model-change ritual as one button ---------- */
+function vlog(line) {
+  const n = document.getElementById("vllm-out");
+  n.className = "";
+  n.textContent += line + "\n";
+}
+
+async function swapTo() {
+  const name = document.getElementById("vllm-model").value;
+  const m = cfg.models.find(x => x.name === name);
+  if (!m || !m.repo) { alert("this model has no HF repo id set in the registry"); return; }
+  if (!confirm(`Swap the box to ${m.repo}?\n\nThis KILLS vLLM and DELETES all other ` +
+               "model weights on the box (disk fits one model)."))
+    return;
+  const out = document.getElementById("vllm-out");
+  out.className = ""; out.textContent = "";
+
+  vlog("1/4 Killing vLLM…");
+  const k = await api("/api/vllm/kill", {});
+  if (!k.ok) { vlog("   FAILED: " + k.error); return; }
+  vlog("   Done (GPU mem: " + k.gpu_mem_after.join(" ") + ")");
+
+  vlog("2/4 Clearing disk…");
+  const d = await api("/api/disk");
+  if (!d.ok) { vlog("   FAILED: " + d.error); return; }
+  for (const dm of d.models.filter(x => x.repo !== m.repo)) {
+    vlog(`   Deleting ${dm.repo} (${dm.gb} GB)…`);
+    const del = await api("/api/delete", {repo: dm.repo});
+    if (!del.ok) { vlog("   FAILED: " + del.error); return; }
+  }
+
+  if (d.models.some(x => x.repo === m.repo)) {
+    vlog(`3/4 ${m.repo} already on disk — skipping download`);
+  } else {
+    vlog(`3/4 Downloading ${m.repo}…`);
+    const dl = await api("/api/download", {repo: m.repo});
+    if (!dl.ok) { vlog("   FAILED: " + dl.error); return; }
+    for (;;) {
+      await new Promise(r => setTimeout(r, 5000));
+      const st = await api("/api/download_status?repo=" + encodeURIComponent(m.repo));
+      if (!st.ok) { vlog("   FAILED: " + st.error); return; }
+      if (!st.running) {
+        if (!st.done) { vlog("   Download exited with nothing on disk — log:\n   " +
+                             st.log.join("\n   ")); return; }
+        vlog(`   Done — ${st.gb} GB on disk`);
+        break;
+      }
+      vlog(`   …${st.gb} GB`);
+    }
+  }
+
+  vlog("4/4 Starting vLLM…");
+  const s = await api("/api/vllm/start", {model: name});
+  if (!s.ok) { vlog("   FAILED: " + s.error); return; }
+  vlog("   Launched — waiting for the endpoint (first load takes minutes)…");
+  for (let i = 0; i < 90; i++) {           // up to 15 min
+    await new Promise(r => setTimeout(r, 10000));
+    const h = await api("/api/health");
+    if (h.ok) {
+      vlog("READY ✓ Serving: " + h.models.join(", "));
+      vlog("→ Grab the env block below and run jury.py / run_judge.py");
+      refreshDisk();
+      return;
+    }
+  }
+  vlog("Endpoint still not answering after 15 min — check the Log Tail");
+}
+
+/* ---------- vllm ---------- */
+async function vllmStart() {
+  const model = document.getElementById("vllm-model").value;
+  show("vllm-out", await api("/api/vllm/start", {model}),
+    d => `vLLM launching ${d.repo} — first load takes a while; use Status/Health.`);
+}
+async function vllmStatus() {
+  show("vllm-out", await api("/api/vllm/status"), d =>
+    (d.running ? "RUNNING\n" + d.processes.join("\n") : "Not running") +
+    "\nGPU mem: " + d.gpu_mem.join(" | "));
+}
+async function vllmHealth() {
+  show("vllm-out", await api("/api/health"),
+    d => "Endpoint OK — served models:\n" + d.models.join("\n"));
+}
+async function vllmLog() {
+  show("vllm-out", await api("/api/vllm/log?n=80"), d => d.log);
+}
+async function vllmKill() {
+  if (!confirm("pkill vLLM on the box?")) return;
+  show("vllm-out", await api("/api/vllm/kill"),
+    d => "Killed.\nGPU mem after: " + d.gpu_mem_after.join(" | "));
+}
+
+/* ---------- env ---------- */
+async function envShow() {
+  const model = document.getElementById("env-model").value;
+  const shell = document.getElementById("env-shell").value;
+  const r = await api(`/api/env?model=${encodeURIComponent(model)}&shell=${shell}`);
+  document.getElementById("env-out").value = r.ok ? r.env : r.error;
+}
+async function envCopy() {
+  await envShow();
+  navigator.clipboard.writeText(document.getElementById("env-out").value);
+}
+
+/* ---------- boot ---------- */
+function renderAll() {
+  renderServers(); renderModels();
+  modelOptions("dl-select"); modelOptions("vllm-model"); modelOptions("env-model");
+}
+api("/api/state").then(r => { cfg = r.config; renderAll(); });
+</script>
+</body>
+</html>

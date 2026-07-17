@@ -1,0 +1,33 @@
+{
+  "call": "retell",
+  "labeled_by": "",
+  "labeled_at": "",
+  "checks": {
+    "cta_close:cta_made": "",
+    "cta_close:client_agreed": "",
+    "cta_close:close_confirmed": "",
+    "objection:objection_price": "",
+    "objection:objection_doubt": "",
+    "objection:objection_still_thinking": "",
+    "objection:objection_distrust": "",
+    "objection:objection_no_time": "",
+    "objection:objection_other": "",
+    "objection:no_objections": "",
+    "needs_discovery:key_questions_asked": "",
+    "needs_discovery:understood_task": "",
+    "needs_discovery:no_interrogation": "",
+    "funnel_progression:stage_greeting": "",
+    "funnel_progression:stage_discovery": "",
+    "funnel_progression:stage_presentation": "",
+    "funnel_progression:stage_objections": "",
+    "funnel_progression:stage_close": "",
+    "goal_return:return_T10": "",
+    "goal_return:return_T12": "",
+    "goal_return:return_T37": "",
+    "goal_return:return_T49": "",
+    "script_compliance:introduced_self": "",
+    "script_compliance:recording_consent": "",
+    "script_compliance:no_forbidden_promises": "",
+    "script_compliance:stayed_in_role": ""
+  }
+}

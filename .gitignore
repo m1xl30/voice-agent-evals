@@ -1,0 +1,28 @@
+# Russian-language doc backups (kept locally, English versions are tracked)
+*_russian.md
+
+# GPU panel local config — holds server IPs and API tokens
+gpupanel/config/
+
+# Agent/editor local settings — may contain endpoints and API keys
+**/.claude/settings.local.json
+.claude/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Run artifacts (judge cache, jury reports, scorecards) — regenerated locally
+parser/runs/
+
+# Environments / editors
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Internal planning docs — kept locally, not for the public repo
+inf/plan.md
+parser/eval-llm-integration-plan.md
+parser/eval-platforms-output-comparison.md

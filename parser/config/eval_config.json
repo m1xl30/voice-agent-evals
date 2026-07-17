@@ -1,0 +1,35 @@
+{
+  "config_version": 3,
+  "funnel": {
+    "gate_fields": [
+      "intent",
+      "rooms",
+      "location",
+      "budget",
+      "timeline"
+    ],
+    "required_fields": [
+      "intent",
+      "motivation",
+      "budget",
+      "location",
+      "timeline",
+      "property_type",
+      "rooms",
+      "floor_area_m2",
+      "build_status",
+      "floor",
+      "features",
+      "heating",
+      "exclusions"
+    ]
+  },
+  "judge": {
+    "common_preamble_extra": "n/a usage policy - full tuned payload withheld in public repo.",
+    "rubric_extras": {
+      "objection": "Objection-topic discipline rule - full tuned payload withheld in public repo.",
+      "funnel_progression": "Objection/funnel consistency rule - full tuned payload withheld in public repo."
+    },
+    "use_embedded_script": true
+  }
+}
